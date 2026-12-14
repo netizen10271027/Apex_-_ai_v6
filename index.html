@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114"><title>APEX AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+ <aside class="sidebar" id="sidebar">
+  <div class="side-top"><div class="brand"><span class="brand-icon">A</span><span>APEX <b>AI</b></span></div><button class="icon-btn close-side" id="closeSide">×</button></div>
+  <button class="new-chat" id="newChat"><span>＋</span> چت جدید</button>
+  <div class="nav-label">فضای کاری</div>
+  <button class="nav-link selected"><span>▤</span> گفتگوها</button>
+  <button class="nav-link" id="openSettingsNav"><span>⚙</span> تنظیمات</button>
+  <div class="history-head">گفتگوهای اخیر <button id="clearChats">•••</button></div>
+  <div class="history-list" id="historyList"></div>
+  <div class="sidebar-bottom">
+   <button class="account" id="openSettings"><span class="account-avatar">A</span><span><b>APEX AI</b><small>دستیار شخصی</small></span><span class="more">•••</span></button>
+  </div>
+ </aside>
+ <main class="main">
+  <header class="topbar">
+   <button class="icon-btn mobile-only" id="openSide">☰</button>
+   <div class="top-left">
+    <button class="model-select" id="modelSelect"><span class="model-dot"></span><span id="modelLabel">انتخاب مدل</span><span class="chevron">⌄</span></button>
+   </div>
+   <div class="top-right"><span class="top-brand">APEX <b>AI</b></span><button class="icon-btn" id="themeBtn" type="button" title="رفتن به حالت شب" aria-label="رفتن به حالت شب"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-text">شب</span></button></div>
+  </header>
+  <section class="conversation" id="conversation">
+   <div class="welcome" id="welcome">
+    <div class="welcome-mark">A</div>
+    <h1>چه کاری می‌تونم برات انجام بدم؟</h1>
+    <p>ایده‌هات رو به نتیجه تبدیل کنیم.</p>
+    <div class="prompt-grid">
+     <button class="prompt-card" data-prompt="برای من یک برنامه مطالعه منظم طراحی کن."><span>✧</span><b>برنامه‌ریزی</b><small>برای درس و کار برنامه بساز</small></button>
+     <button class="prompt-card" data-prompt="یک سایت مدرن با HTML و CSS برایم طراحی کن."><span>⌘</span><b>برنامه‌نویسی</b><small>در ساخت پروژه کمکم کن</small></button>
+     <button class="prompt-card" data-prompt="این موضوع را ساده و کامل توضیح بده: "><span>◈</span><b>یادگیری</b><small>موضوعات سخت را ساده کن</small></button>
+     <button class="prompt-card" data-prompt="برای گروه گیمینگ من چند ایده خلاقانه بده."><span>✦</span><b>ایده‌پردازی</b><small>ایده‌های تازه پیدا کن</small></button>
+    </div>
+   </div>
+   <div class="messages" id="messages"></div>
+  </section>
+  <!-- Composer is outside the scrolling conversation: it never moves when messages arrive. -->
+  <footer class="composer-dock">
+   <div class="composer" id="composer">
+    <textarea id="messageInput" rows="1" placeholder="پیامی برای APEX AI بنویسید..."></textarea>
+    <div class="composer-bottom">
+     <div class="composer-left"><button class="round-tool" id="attachBtn" title="پیوست فایل">＋</button><input type="file" id="fileInput" hidden><span id="attachName"></span></div>
+     <div class="composer-right"><span class="keyboard-hint">Enter برای ارسال · Shift + Enter برای خط جدید</span><button class="send-btn" id="sendBtn" aria-label="ارسال پیام">↑</button></div>
+    </div>
+   </div>
+   <div class="footer-note">APEX AI ممکن است اشتباه کند؛ پاسخ‌های مهم را بررسی کنید.</div>
+  </footer>
+ </main>
+</div>
+
+<div class="mobile-scrim" id="scrim"></div>
+<section class="model-screen" id="modelPopover" aria-label="انتخاب مدل">
+ <div class="model-screen-head">
+  <div><span class="model-eyebrow">APEX AI</span><h2>انتخاب مدل هوش مصنوعی</h2><p>مدل موردنظرت را برای گفتگو انتخاب کن.</p></div>
+  <button class="model-close" id="closeModelScreen" aria-label="بستن">×</button>
+ </div>
+ <div class="model-toolbar">
+  <div class="model-categories" aria-label="دسته‌بندی مدل‌ها">
+   <span class="category-chip active">◉ گفت‌وگو</span>
+   <span class="category-chip">▧ تصویر</span>
+   <span class="category-chip">▷ ویدئو</span>
+   <span class="category-chip">♫ موسیقی</span>
+  </div>
+  <div class="model-filters">
+   <select id="providerSelect" class="field"><option value="dahl">Dahl Inference</option><option value="apmix">APMIX</option></select>
+   <button class="refresh-btn" id="refreshModels" title="بارگذاری مدل‌ها">↻ بارگذاری مدل‌ها</button>
+  </div>
+ </div>
+ <div class="model-list-heading"><div><h3>مدل‌های در دسترس</h3><p id="modelProviderCaption">مدل‌های سرویس انتخاب‌شده</p></div><span class="model-count" id="modelCount">۰ مدل</span></div>
+ <div class="model-cards" id="modelCards"><div class="model-empty"><span>✦</span><b>هنوز مدلی بارگذاری نشده</b><p>سرویس را انتخاب کن و روی «بارگذاری مدل‌ها» بزن.</p></div></div>
+ <div class="model-screen-footer"><span>با انتخاب مدل، گفتگوهای بعدی با همان مدل انجام می‌شوند.</span><button class="settings-shortcut" id="providerSettings">وضعیت اتصال امن ←</button></div>
+</section>
+
+<div class="modal-backdrop" id="modalBackdrop"></div>
+<section class="settings-modal" id="settingsModal" role="dialog" aria-modal="true">
+ <div class="modal-header"><div><h2>تنظیمات</h2><p>شخصی‌سازی APEX AI</p></div><button class="icon-btn" id="closeSettings">×</button></div>
+ <div class="settings-tabs"><button class="tab active" data-tab="connection">اتصال هوش مصنوعی</button><button class="tab" data-tab="general">عمومی</button></div>
+ <div class="settings-panel" id="panel-connection">
+  <div class="provider-card"><div><b>اتصال امن APEX AI</b><small>Cloudflare Worker · OpenAI-compatible API</small></div><span class="provider-tag">متصل</span></div>
+  <p class="security-note">درخواست‌های مدل‌ها و گفتگو از Worker اختصاصی APEX AI عبور می‌کنند. کلیدهای API در Secretهای Cloudflare نگهداری می‌شوند و در این سایت ذخیره یا نمایش داده نمی‌شوند.</p>
+  <div class="provider-card second"><div><b>سرویس‌های پشتیبانی‌شده</b><small>Dahl Inference و APMIX</small></div><span class="provider-tag">امن</span></div>
+  <button class="primary-btn" id="saveSettings">ذخیره تنظیمات</button>
+ </div>
+ <div class="settings-panel hidden" id="panel-general">
+  <label class="setting-line"><span><b>حالت شب و روز</b><small>با روشن کردن، ظاهر برنامه شب می‌شود؛ با خاموش کردن، حالت روز فعال می‌شود.</small></span><input type="checkbox" id="darkMode"></label>
+  <label class="setting-line"><span><b>ذخیره گفتگوها</b><small>ذخیره در همین دستگاه</small></span><input type="checkbox" id="saveHistory" checked></label>
+  <button class="danger-btn" id="deleteAll">پاک کردن همه گفتگوها</button>
+ </div>
+</section>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
